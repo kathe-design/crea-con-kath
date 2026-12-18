@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-hand: 'Caveat', cursive;
+    --font-brand: 'Caprasimo', cursive;
+    --brand-pink: #F08A94;
+    --brand-brown: #472D1F;
+    --brand-white: #FFFFFF;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #faf8fc;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+@keyframes brand-twinkle {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-twinkle {
+  animation: brand-twinkle 2.8s ease-in-out infinite;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-handwriting {
+  font-family: var(--font-hand);
+}
+
+/* Torn paper effect for central focal notes */
+.torn-paper {
+  clip-path: polygon(
+    0% 3%, 4% 0%, 9% 3%, 14% 0%, 19% 2%, 25% 0%, 31% 3%, 37% 0%, 43% 2%, 49% 0%, 55% 3%, 61% 0%, 67% 2%, 73% 0%, 79% 3%, 85% 0%, 91% 2%, 96% 0%, 100% 3%,
+    98% 12%, 100% 24%, 98% 36%, 100% 48%, 98% 60%, 100% 72%, 98% 84%, 100% 97%,
+    95% 100%, 89% 97%, 83% 100%, 77% 98%, 71% 100%, 65% 97%, 59% 100%, 53% 98%, 47% 100%, 41% 97%, 35% 100%, 29% 98%, 23% 100%, 17% 97%, 11% 100%, 5% 98%, 0% 100%,
+    2% 88%, 0% 76%, 2% 64%, 0% 52%, 2% 40%, 0% 28%, 2% 16%
+  );
+}
+
+/* Subtle custom scrollbars for sidebars */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.22);
+  border-radius: 9999px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
